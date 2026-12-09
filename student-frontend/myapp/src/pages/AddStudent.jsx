@@ -144,6 +144,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import LampLayout from "../components/LampLayout";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 function AddStudent() {
   const navigate = useNavigate();
@@ -168,7 +169,7 @@ function AddStudent() {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:3000/addstudent", {
+      await axios.post(`${API_URL}/addstudent`, {
         ...form,
         age: Number(form.age),
         skills: form.skills.split(","),

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function Students() {
   const navigate = useNavigate();
 
@@ -11,7 +13,7 @@ function Students() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/allstudents")
+      .get(`${API_URL}/allstudents`)
       .then((res) => {
         setStudents(res.data.students || []);
       })
